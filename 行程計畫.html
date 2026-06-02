@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桑給巴爾 · 完美節奏</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --white:#ffffff;
+  --off:#F8F8F6;
+  --dark:#0B1E2D;
+  --dark2:#152A3A;
+  --ocean:#0B6E8F;
+  --ocean-pale:#E5F3F8;
+  --coral:#C0402A;
+  --coral-pale:#FAEEE9;
+  --teal:#1A7A56;
+  --teal-pale:#E5F4EE;
+  --amber:#8A6000;
+  --amber-pale:#FDF5E0;
+  --purple:#4B3FA0;
+  --purple-pale:#EEEDF8;
+  --ink:#111111;
+  --body:#333333;
+  --mid:#666666;
+  --faint:#999999;
+  --rule:#E0E0E0;
+}
+
+body{
+  background:var(--white);
+  color:var(--ink);
+  font-family:'Noto Sans TC',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+}
+
+/* ══════════════════════════
+   COVER — clean & minimal
+══════════════════════════ */
+.cover{
+  height:100vh;
+  min-height:600px;
+  background:var(--dark);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+/* subtle dot grid */
+.cover::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size:36px 36px;
+}
+
+/* faint horizon glow */
+.cover::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:40%;
+  background:linear-gradient(to top, rgba(11,110,143,0.18), transparent);
+}
+
+.cover-inner{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:0 24px;
+}
+
+.cover-eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  letter-spacing:4px;
+  color:rgba(255,255,255,0.45);
+  text-transform:uppercase;
+  margin-bottom:28px;
+  opacity:0;
+  animation:rise .8s ease forwards .2s;
+}
+
+.cover-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(72px,13vw,130px);
+  font-weight:700;
+  color:#fff;
+  line-height:.95;
+  letter-spacing:-2px;
+  opacity:0;
+  animation:rise .9s ease forwards .4s;
+}
+
+.cover-title span{
+  display:block;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(28px,5vw,52px);
+  letter-spacing:2px;
+  color:rgba(255,255,255,0.55);
+  margin-top:12px;
+}
+
+.cover-dates{
+  margin-top:36px;
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:100px;
+  padding:10px 28px;
+  opacity:0;
+  animation:rise .9s ease forwards .7s;
+}
+
+.cover-dates span{
+  font-family:'Space Mono',monospace;
+  font-size:13px;
+  color:rgba(255,255,255,0.8);
+  letter-spacing:1px;
+}
+
+.cover-dates .sep{
+  width:40px;height:1px;
+  background:rgba(255,255,255,0.25);
+}
+
+.cover-tags{
+  margin-top:20px;
+  display:flex;gap:8px;
+  justify-content:center;flex-wrap:wrap;
+  opacity:0;
+  animation:rise .9s ease forwards 1s;
+}
+
+.cover-tag{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:rgba(255,255,255,0.5);
+  padding:5px 14px;
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:100px;
+}
+
+.cover-scroll{
+  position:absolute;
+  bottom:28px;left:50%;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;
+  align-items:center;gap:8px;
+  opacity:0;
+  animation:rise 1s ease forwards 1.4s;
+  z-index:1;
+}
+
+.cover-scroll p{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:2px;
+  color:rgba(255,255,255,0.3);
+  text-transform:uppercase;
+}
+
+.cover-scroll-line{
+  width:1px;height:44px;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.4),transparent);
+  animation:bob 2s ease-in-out infinite;
+}
+
+@keyframes bob{0%,100%{transform:scaleY(1);}50%{transform:scaleY(1.2);}}
+@keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+
+/* ══════════════════════════
+   SECTION WRAPPER
+══════════════════════════ */
+.section{padding:56px 24px;}
+.section.dark{background:var(--dark);}
+.section.off{background:var(--off);}
+.section.ocean{background:var(--ocean);}
+
+.inner{max-width:720px;margin:0 auto;}
+
+.sec-label{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--faint);
+  margin-bottom:20px;
+}
+.sec-label.light{color:rgba(255,255,255,0.4);}
+
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;font-weight:700;
+  color:var(--ink);margin-bottom:6px;
+}
+.sec-title.light{color:#fff;}
+.sec-title em{font-style:italic;color:var(--ocean);}
+
+.sec-sub{font-size:13px;color:var(--mid);margin-bottom:32px;}
+.sec-sub.light{color:rgba(255,255,255,0.5);}
+
+
+/* ══════════════════════════
+   FLIGHT CARDS
+══════════════════════════ */
+.flight-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:8px;
+}
+@media(max-width:520px){.flight-grid{grid-template-columns:1fr;}}
+
+.flight-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:18px;
+  padding:24px;
+}
+
+.fc-dir{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:3px;
+  color:rgba(255,255,255,0.35);
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+.fc-flight{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:18px;
+}
+
+.fc-num{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:6px;
+  padding:4px 10px;
+  font-family:'Space Mono',monospace;
+  font-size:12px;font-weight:700;
+  color:#fff;letter-spacing:1px;
+}
+
+.fc-code{
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  color:rgba(255,255,255,0.4);
+  letter-spacing:1px;
+}
+
+.fc-route{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;
+}
+
+.fc-time{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:700;
+  color:#fff;line-height:1;
+}
+
+.fc-arrow{
+  flex:1;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+
+.fc-arrow-line{
+  width:100%;height:1px;
+  background:rgba(255,255,255,0.2);
+}
+
+.fc-dur{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:1px;
+  color:rgba(255,255,255,0.35);
+}
+
+.fc-airports{
+  display:flex;justify-content:space-between;
+  margin-bottom:16px;
+}
+
+.fc-ap{font-size:11px;color:rgba(255,255,255,0.45);line-height:1.5;}
+.fc-ap.right{text-align:right;}
+
+.fc-divider{
+  height:1px;
+  background:rgba(255,255,255,0.08);
+  margin-bottom:14px;
+}
+
+.fc-meta{
+  display:flex;flex-direction:column;gap:6px;
+}
+
+.fc-row{
+  display:flex;align-items:center;justify-content:space-between;
+}
+
+.fc-meta-k{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:1.5px;
+  color:rgba(255,255,255,0.3);
+  text-transform:uppercase;
+}
+
+.fc-meta-v{
+  font-family:'Space Mono',monospace;
+  font-size:11px;font-weight:700;
+  color:rgba(255,255,255,0.75);
+  letter-spacing:1px;
+}
+
+.fc-note{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px dashed rgba(255,255,255,0.08);
+  font-size:12px;
+  color:#6ED4A8;
+  font-style:italic;
+  line-height:1.5;
+}
+
+
+/* ══════════════════════════
+   INSIGHT BANNER
+══════════════════════════ */
+.insight-banner{
+  background:var(--ocean);
+  padding:24px;
+}
+.insight-banner .inner{
+  display:flex;align-items:flex-start;gap:16px;
+}
+.insight-icon{font-size:28px;flex-shrink:0;}
+.insight-body{color:#fff;font-size:14px;line-height:1.8;font-weight:400;}
+.insight-body strong{color:#F5C842;font-weight:700;}
+
+
+/* ══════════════════════════
+   DAY CARDS
+══════════════════════════ */
+.days{display:flex;flex-direction:column;gap:24px;}
+
+.day{
+  background:var(--white);
+  border:1px solid var(--rule);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 2px 16px rgba(0,0,0,0.05);
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .55s ease, transform .55s ease;
+}
+.day.in{opacity:1;transform:translateY(0);}
+
+/* day top stripe */
+.day-stripe{
+  height:4px;
+  background:var(--ocean);
+}
+.day-stripe.culture{background:var(--coral);}
+.day-stripe.adventure{background:var(--teal);}
+.day-stripe.chill{background:#C9A84C;}
+.day-stripe.fly{background:var(--purple);}
+
+.day-head{
+  padding:22px 24px 18px;
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:flex-start;gap:14px;
+}
+
+.day-num-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px;font-weight:700;line-height:1;
+  color:var(--ocean);opacity:.12;
+  flex-shrink:0;width:66px;
+}
+
+.day-info{flex:1;}
+
+.day-date{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:2px;
+  color:var(--coral);
+  text-transform:uppercase;
+  margin-bottom:4px;
+  font-weight:700;
+}
+.day-date.culture{color:var(--coral);}
+.day-date.adventure{color:var(--teal);}
+.day-date.chill{color:var(--amber);}
+.day-date.fly{color:var(--purple);}
+
+.day-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;
+  color:var(--ink);line-height:1.1;
+}
+
+.day-chip{
+  flex-shrink:0;
+  font-family:'Space Mono',monospace;
+  font-size:10px;font-weight:700;
+  letter-spacing:.5px;
+  padding:5px 14px;
+  border-radius:100px;
+  margin-top:4px;
+}
+.chip-rest{background:var(--ocean-pale);color:var(--ocean);}
+.chip-culture{background:var(--coral-pale);color:var(--coral);}
+.chip-adventure{background:var(--teal-pale);color:var(--teal);}
+.chip-chill{background:var(--amber-pale);color:var(--amber);}
+.chip-fly{background:var(--purple-pale);color:var(--purple);}
+
+
+/* blocks */
+.blocks{padding:0 24px;}
+
+.blk{
+  display:flex;gap:16px;
+  padding:16px 0;
+  border-bottom:1px dashed var(--rule);
+}
+.blk:last-of-type{border-bottom:none;}
+
+.blk-time{
+  width:52px;flex-shrink:0;
+  font-family:'Space Mono',monospace;
+  font-size:10px;font-weight:700;
+  color:var(--amber);
+  line-height:1.5;
+  padding-top:2px;
+  text-align:right;
+}
+
+.blk-body{flex:1;}
+
+.blk-cat{
+  font-size:9px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--faint);
+  margin-bottom:4px;
+}
+
+.blk-title{
+  font-size:15px;font-weight:700;
+  color:var(--ink);margin-bottom:5px;
+}
+
+.blk-desc{font-size:13px;color:var(--body);line-height:1.75;}
+
+.blk-list{list-style:none;margin-top:6px;}
+.blk-list li{
+  font-size:13px;color:var(--body);
+  line-height:1.75;
+  display:flex;gap:8px;
+}
+.blk-list li::before{
+  content:'·';
+  color:var(--ocean);
+  font-weight:700;flex-shrink:0;
+}
+
+.warn{
+  margin-top:10px;
+  background:#FFFBEB;
+  border:1px solid #E8C840;
+  border-radius:10px;
+  padding:11px 14px;
+  font-size:12px;color:#705000;
+  line-height:1.65;
+}
+.warn strong{font-weight:700;color:#4A3500;}
+
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:10px;
+  background:var(--ocean);
+  color:#fff;
+  font-family:'Space Mono',monospace;
+  font-size:10px;font-weight:700;
+  letter-spacing:.5px;
+  padding:4px 12px;border-radius:6px;
+}
+
+
+/* map */
+.map-wrap{border-top:1px solid var(--rule);}
+.map-hd{
+  padding:9px 24px 7px;
+  background:var(--off);
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:2px;
+  color:var(--faint);text-transform:uppercase;
+}
+.map-wrap iframe{
+  width:100%;height:240px;
+  border:none;display:block;
+}
+
+
+/* ══════════════════════════
+   HOTEL PICKS
+══════════════════════════ */
+.hotel-zone{margin-bottom:32px;}
+
+.hotel-zone-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:700;
+  color:#fff;margin-bottom:4px;
+}
+.hotel-zone-sub{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:16px;}
+
+.hotel-cards{display:flex;flex-direction:column;gap:12px;}
+
+.hotel-card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:14px;
+  padding:18px 20px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+
+.hotel-rank{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:700;
+  color:rgba(255,255,255,0.15);
+  flex-shrink:0;width:28px;line-height:1;
+}
+
+.hotel-body{flex:1;}
+
+.hotel-name{
+  font-size:15px;font-weight:700;
+  color:#fff;margin-bottom:4px;
+}
+
+.hotel-price{
+  font-family:'Space Mono',monospace;
+  font-size:10px;color:#6ED4A8;
+  letter-spacing:1px;margin-bottom:6px;
+}
+
+.hotel-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+
+.hotel-tag{
+  font-size:10px;
+  background:rgba(255,255,255,0.08);
+  color:rgba(255,255,255,0.55);
+  padding:3px 9px;border-radius:4px;
+  font-family:'Space Mono',monospace;
+  letter-spacing:.5px;
+}
+
+.hotel-desc{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.7;}
+
+.hotel-divider{
+  height:1px;
+  background:rgba(255,255,255,0.07);
+  margin:24px 0;
+}
+
+
+/* ══════════════════════════
+   REEL
+══════════════════════════ */
+.reel-cards{display:flex;flex-direction:column;gap:12px;}
+
+.reel-card{
+  display:flex;align-items:center;gap:18px;
+  background:var(--white);
+  border:1px solid var(--rule);
+  border-radius:14px;
+  padding:18px 20px;
+  box-shadow:0 1px 8px rgba(0,0,0,0.04);
+}
+
+.reel-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;font-weight:700;
+  color:var(--ocean);opacity:.14;
+  flex-shrink:0;width:50px;
+}
+
+.reel-vibe{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:2px;
+  color:var(--coral);font-weight:700;
+  margin-bottom:4px;
+}
+
+.reel-q{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:17px;
+  color:var(--ink);
+}
+
+
+/* ══════════════════════════
+   FOOTER
+══════════════════════════ */
+.footer{
+  background:var(--dark2);
+  padding:44px 24px;
+  text-align:center;
+}
+
+.footer-ico{font-size:24px;margin-bottom:14px;}
+
+.footer-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;
+  color:#fff;margin-bottom:8px;
+}
+
+.footer-body{
+  font-size:13px;
+  color:rgba(255,255,255,0.4);
+  line-height:1.9;
+}
+
+.footer-code{
+  margin-top:18px;
+  display:inline-block;
+  font-family:'Space Mono',monospace;
+  font-size:13px;font-weight:700;
+  color:#F5C842;
+  background:rgba(245,200,66,0.1);
+  border:1px solid rgba(245,200,66,0.25);
+  border-radius:8px;
+  padding:8px 20px;
+  letter-spacing:2px;
+}
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<section class="cover">
+  <div class="cover-inner">
+    <p class="cover-eyebrow">Tanzania · East Africa</p>
+    <h1 class="cover-title">
+      Zanzibar
+      <span>桑給巴爾</span>
+    </h1>
+    <div class="cover-dates">
+      <span>8 / 2</span>
+      <div class="sep"></div>
+      <span>8 / 6</span>
+    </div>
+    <div class="cover-tags">
+      <span class="cover-tag">Stone Town</span>
+      <span class="cover-tag">Mnemba Atoll</span>
+      <span class="cover-tag">Nungwi Beach</span>
+      <span class="cover-tag">Dhow Sunset</span>
+    </div>
+  </div>
+  <div class="cover-scroll">
+    <p>scroll</p>
+    <div class="cover-scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ══ FLIGHTS ══ -->
+<section class="section dark">
+  <div class="inner">
+    <p class="sec-label light">✈ 航班資訊</p>
+    <h2 class="sec-title light">Flight <em style="color:#F5C842;">Details</em></h2>
+    <p class="sec-sub light">Precision Africa · TC系列 · 訂位代號 1AM47L</p>
+    <div class="flight-grid">
+
+      <!-- 去程 -->
+      <div class="flight-card">
+        <p class="fc-dir">▶ outbound · 去程</p>
+        <div class="fc-flight">
+          <span class="fc-num">TC105</span>
+          <span class="fc-code">Precision Air</span>
+        </div>
+        <div class="fc-route">
+          <div class="fc-time">20:30</div>
+          <div class="fc-arrow">
+            <div class="fc-dur">1 hr</div>
+            <div class="fc-arrow-line"></div>
+          </div>
+          <div class="fc-time">21:30</div>
+        </div>
+        <div class="fc-airports">
+          <div class="fc-ap">乞力馬紮羅<br>國際機場<br><span style="font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.6);font-weight:700;">JRO</span></div>
+          <div class="fc-ap right">桑給巴爾<br>國際機場<br><span style="font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.6);font-weight:700;">ZNZ</span></div>
+        </div>
+        <div class="fc-divider"></div>
+        <div class="fc-meta">
+          <div class="fc-row">
+            <span class="fc-meta-k">日期</span>
+            <span class="fc-meta-v">2025 · 08 / 02（日）</span>
+          </div>
+          <div class="fc-row">
+            <span class="fc-meta-k">訂位代號</span>
+            <span class="fc-meta-v">1AM47L</span>
+          </div>
+          <div class="fc-row">
+            <span class="fc-meta-k">飛行時間</span>
+            <span class="fc-meta-v">1 小時整</span>
+          </div>
+        </div>
+        <p class="fc-note">↳ 晚上抵達，保體力為主——機場距市區僅 5 km，20 分鐘內到飯店</p>
+      </div>
+
+      <!-- 回程 -->
+      <div class="flight-card">
+        <p class="fc-dir">◀ return · 回程</p>
+        <div class="fc-flight">
+          <span class="fc-num">TC124</span>
+          <span class="fc-code">Precision Air</span>
+        </div>
+        <div class="fc-route">
+          <div class="fc-time">22:00</div>
+          <div class="fc-arrow">
+            <div class="fc-dur">1 hr</div>
+            <div class="fc-arrow-line"></div>
+          </div>
+          <div class="fc-time">23:00</div>
+        </div>
+        <div class="fc-airports">
+          <div class="fc-ap">桑給巴爾<br>國際機場<br><span style="font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.6);font-weight:700;">ZNZ</span></div>
+          <div class="fc-ap right">乞力馬紮羅<br>國際機場<br><span style="font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.6);font-weight:700;">JRO</span></div>
+        </div>
+        <div class="fc-divider"></div>
+        <div class="fc-meta">
+          <div class="fc-row">
+            <span class="fc-meta-k">日期</span>
+            <span class="fc-meta-v">2025 · 08 / 06（四）</span>
+          </div>
+          <div class="fc-row">
+            <span class="fc-meta-k">訂位代號</span>
+            <span class="fc-meta-v">1AM47L</span>
+          </div>
+          <div class="fc-row">
+            <span class="fc-meta-k">建議到機場</span>
+            <span class="fc-meta-v">20:00 前</span>
+          </div>
+        </div>
+        <p class="fc-note">↳ 22:00 起飛 = 整天都能玩！最晚 14:00 從北部出發就夠了</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ INSIGHT ══ -->
+<div class="insight-banner">
+  <div class="inner">
+    <div class="insight-icon">🧠</div>
+    <p class="insight-body">
+      班機時間<strong>超完美</strong>——去程不浪費白天、回程多賺整個白天。
+      實際可玩時間高達 <strong>3.5 天</strong>，是這條航線最划算的排法。
+    </p>
+  </div>
+</div>
+
+
+<!-- ══ TIMELINE ══ -->
+<section class="section off">
+<div class="inner">
+  <p class="sec-label">逐日行程</p>
+  <h2 class="sec-title">Day by <em>Day</em></h2>
+  <p class="sec-sub">不浪費時間 · 最順路 · 真實可執行</p>
+
+  <div class="days">
+
+    <!-- ─ Day 0 ─ -->
+    <div class="day">
+      <div class="day-stripe"></div>
+      <div class="day-head">
+        <div class="day-num-big">0</div>
+        <div class="day-info">
+          <p class="day-date">8 / 2（日）· 抵達</p>
+          <h3 class="day-title">落地夜 · 保體力</h3>
+        </div>
+        <span class="day-chip chip-rest">休息</span>
+      </div>
+      <div class="blocks">
+        <div class="blk">
+          <div class="blk-time">21:30</div>
+          <div class="blk-body">
+            <p class="blk-cat">落地</p>
+            <p class="blk-title">桑給巴爾國際機場（ZNZ）</p>
+            <p class="blk-desc">TC105 落地。出關 + 行李提領約 30–45 分鐘，機場距 Stone Town 僅 5 km，計程車約 10–15 分鐘、費用約 10 USD。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">22:30</div>
+          <div class="blk-body">
+            <p class="blk-cat">入住</p>
+            <p class="blk-title">Check-in · Stone Town 飯店</p>
+            <p class="blk-desc">放行李，附近找家還開著的餐廳簡單吃，或直接休息。這天唯一任務：平安抵達。</p>
+            <div class="warn">⚠ <strong>不要今晚就趕去北部</strong>——太晚加上陌生路況，完全不值得。</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <p class="map-hd">📍 ZNZ 機場 → Stone Town</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15899.0!2d39.205!3d-6.185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185cda8c4b4d6f9b%3A0x1c5e6aa3e77e5c7a!2sStone+Town%2C+Zanzibar+City%2C+Tanzania!5e0!3m2!1szh-TW!2s!4v1" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- ─ Day 1 ─ -->
+    <div class="day">
+      <div class="day-stripe culture"></div>
+      <div class="day-head">
+        <div class="day-num-big">1</div>
+        <div class="day-info">
+          <p class="day-date culture">8 / 3（一）· 文化</p>
+          <h3 class="day-title">石頭城 · 慢遊深潛</h3>
+        </div>
+        <span class="day-chip chip-culture">Culture</span>
+      </div>
+      <div class="blocks">
+        <div class="blk">
+          <div class="blk-time">07:30</div>
+          <div class="blk-body">
+            <p class="blk-cat">早晨</p>
+            <p class="blk-title">晨拍 Stone Town 巷弄</p>
+            <p class="blk-desc">趁光線最好、人最少的時候出門。木雕大門、粉牆小巷、晨光人像——最適合拍 Reels 開場。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">10:00</div>
+          <div class="blk-body">
+            <p class="blk-cat">景點</p>
+            <p class="blk-title">Freddie Mercury 故居博物館</p>
+            <p class="blk-desc">Queen 主唱出生地，館內有珍貴展品與紀念文物，門票約 5 USD。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">11:00</div>
+          <div class="blk-body">
+            <p class="blk-cat">景點</p>
+            <p class="blk-title">奴隸市場遺址 + Anglican Cathedral</p>
+            <p class="blk-desc">殖民時代最沉重的歷史現場，搭配旁邊的大教堂，人文衝擊感很強。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">12:30</div>
+          <div class="blk-body">
+            <p class="blk-cat">午餐</p>
+            <p class="blk-title">海景餐廳 Lunch</p>
+            <p class="blk-desc">推薦 The Rock 的姊妹餐廳或 Emerson Spice 天台——有海景、有氛圍，這頓順拍 Reels 封面。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">14:00</div>
+          <div class="blk-body">
+            <p class="blk-cat">景點</p>
+            <p class="blk-title">Old Fort（阿拉伯要塞）</p>
+            <p class="blk-desc">17 世紀石造堡壘，免費入場，建築感十足，不時有手工市集。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">18:30</div>
+          <div class="blk-body">
+            <p class="blk-cat">夜市 ✨</p>
+            <p class="blk-title">Forodhani Gardens 夜市</p>
+            <p class="blk-desc">海邊廣場夜市，烤海鮮、甘蔗汁、Zanzibar pizza，煙火氣最濃——這晚畫面最好剪。建議 18:30 前到位搶位子。</p>
+            <span class="pill">🏠 今晚留宿 Stone Town</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <p class="map-hd">📍 Day 1 景點 · Stone Town</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7949.0!2d39.1905!3d-6.163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185cda8c4b4d6f9b%3A0x1c5e6aa3e77e5c7a!2sStone+Town%2C+Zanzibar!5e0!3m2!1szh-TW!2s!4v1" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- ─ Day 2 ─ -->
+    <div class="day">
+      <div class="day-stripe adventure"></div>
+      <div class="day-head">
+        <div class="day-num-big">2</div>
+        <div class="day-info">
+          <p class="day-date adventure">8 / 4（二）· 探索</p>
+          <h3 class="day-title">海 + 體驗 · 最精華</h3>
+        </div>
+        <span class="day-chip chip-adventure">Explore</span>
+      </div>
+      <div class="blocks">
+        <div class="blk">
+          <div class="blk-time">08:30</div>
+          <div class="blk-body">
+            <p class="blk-cat">陸地體驗</p>
+            <p class="blk-title">香料農場 Spice Farm Tour</p>
+            <p class="blk-desc">約 2–3 小時，桑給巴爾就是靠香料聞名全球——丁香、肉桂、香草都能親手摘。很好的 B-roll 素材。費用約 15–20 USD。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">11:30</div>
+          <div class="blk-body">
+            <p class="blk-cat">出海</p>
+            <p class="blk-title">Prison Island（Changuu Island）</p>
+            <p class="blk-desc">離 Stone Town 僅 20 分鐘船程，島上有百年大龜保護區——跟巨龜同框是必拍。費用含船約 25–35 USD。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">14:30</div>
+          <div class="blk-body">
+            <p class="blk-cat">浮潛 🔥</p>
+            <p class="blk-title">Mnemba Atoll 浮潛</p>
+            <p class="blk-desc">桑給巴爾水質最好、能見度最高的浮潛點。海豚、海龜、熱帶魚密度極高，整趟旅程最強視覺衝擊。費用約 60–80 USD。</p>
+            <div class="warn"><strong>關鍵移動</strong>：浮潛結束後今晚直接北上，明天才能完整享受北部海灘日！</div>
+            <span class="pill">🏠 今晚移住 Nungwi / Kendwa</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <p class="map-hd">📍 Day 2 路線 · 香料農場 → Prison Island → Mnemba → 北部</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d127630.0!2d39.26!3d-6.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m3!3m2!1d-6.1659!2d39.1921!4m3!3m2!1d-5.7247!2d39.2966!5e0!3m2!1szh-TW!2s!4v1" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- ─ Day 3 ─ -->
+    <div class="day">
+      <div class="day-stripe chill"></div>
+      <div class="day-head">
+        <div class="day-num-big">3</div>
+        <div class="day-info">
+          <p class="day-date chill">8 / 5（三）· 放空</p>
+          <h3 class="day-title">北部海灘 · 最 Chill 一天</h3>
+        </div>
+        <span class="day-chip chip-chill">Chill</span>
+      </div>
+      <div class="blocks">
+        <div class="blk">
+          <div class="blk-time">自然醒</div>
+          <div class="blk-body">
+            <p class="blk-cat">早上</p>
+            <p class="blk-title">Nungwi / Kendwa 海灘</p>
+            <p class="blk-desc">無行程壓力。游泳、躺著、書、早午餐——完全由你決定節奏。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">15:00</div>
+          <div class="blk-body">
+            <p class="blk-cat">黃金時段</p>
+            <p class="blk-title">逆光拍攝</p>
+            <p class="blk-desc">北部海灘下午三點後逆光角度完美，白沙 + 藍海 + 棕櫚——帶手機就能出片。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">17:30</div>
+          <div class="blk-body">
+            <p class="blk-cat">重頭戲 🌅</p>
+            <p class="blk-title">Dhow 日落帆船</p>
+            <p class="blk-desc">傳統三角帆木船出海，在水面上看整個日落沉入印度洋——這個黃昏是你整趟旅程最難忘的畫面。費用約 30–45 USD。</p>
+            <span class="pill">🏠 今晚繼續住北部</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <p class="map-hd">📍 Day 3 · Nungwi &amp; Kendwa Beach</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31718.0!2d39.295!3d-5.724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185cd2e6e2f8f8f8%3A0x8f8f8f8f8f8f8f8f!2sNungwi%2C+Tanzania!5e0!3m2!1szh-TW!2s!4v1" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- ─ Day 4 ─ -->
+    <div class="day">
+      <div class="day-stripe fly"></div>
+      <div class="day-head">
+        <div class="day-num-big">4</div>
+        <div class="day-info">
+          <p class="day-date fly">8 / 6（四）· 回程</p>
+          <h3 class="day-title">回程日 · 還能玩半天</h3>
+        </div>
+        <span class="day-chip chip-fly">✈ Fly</span>
+      </div>
+      <div class="blocks">
+        <div class="blk">
+          <div class="blk-time">上午</div>
+          <div class="blk-body">
+            <p class="blk-cat">方案 A（最順）</p>
+            <p class="blk-title">海灘繼續 Chill</p>
+            <p class="blk-desc">飛機 22:00 起飛，從 Nungwi 到機場約 1.5 小時，14:00 出發就夠了——上午完全自由。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">或</div>
+          <div class="blk-body">
+            <p class="blk-cat">方案 B（想補拍）</p>
+            <p class="blk-title">殺回 Stone Town 補景</p>
+            <p class="blk-desc">早上從北部出發回市區，補拍昨天沒拍到的街景或咖啡廳，下午 13:00 再往機場，完全來得及。</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="blk-time">20:00</div>
+          <div class="blk-body">
+            <p class="blk-cat">建議到場</p>
+            <p class="blk-title">ZNZ 機場報到</p>
+            <p class="blk-desc">TC124 22:00 起飛，建議 20:00 前抵達機場完成報到，22:00 起飛，23:00 落地吉力馬紮羅。</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <p class="map-hd">📍 Day 4 · Nungwi → ZNZ 機場（約 1.5 小時）</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127630.0!2d39.26!3d-6.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185cda8c4b4d6f9b%3A0x1c5e6aa3e77e5c7a!2sZanzibar+Airport!5e0!3m2!1szh-TW!2s!4v1" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+  </div><!-- /days -->
+</div>
+</section>
+
+
+<!-- ══ HOTELS ══ -->
+<section class="section dark">
+<div class="inner">
+  <p class="sec-label light">🏨 住宿建議</p>
+  <h2 class="sec-title light">Hotel <em style="color:#F5C842;">Picks</em></h2>
+  <p class="sec-sub light">依據拍照質感 + 地理位置 + CP值篩選</p>
+
+  <!-- Stone Town -->
+  <div class="hotel-zone">
+    <h3 class="hotel-zone-title">📍 Stone Town · Night 1–2（8/3–8/4）</h3>
+    <p class="hotel-zone-sub">文化景點步行可達，第一二天最有效率</p>
+    <div class="hotel-cards">
+
+      <div class="hotel-card">
+        <div class="hotel-rank">1</div>
+        <div class="hotel-body">
+          <p class="hotel-name">Emerson Spice Hotel</p>
+          <p class="hotel-price">～ USD 180–280 / 晚 ▸ 高質感</p>
+          <div class="hotel-tags">
+            <span class="hotel-tag">天台餐廳</span>
+            <span class="hotel-tag">歷史建築</span>
+            <span class="hotel-tag">海景</span>
+            <span class="hotel-tag">最上鏡</span>
+          </div>
+          <p class="hotel-desc">百年老宅改建，天台有桑給巴爾最有名的海景餐廳。室內風格濃烈，每間房都不同，拍照出片率極高。</p>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-rank">2</div>
+        <div class="hotel-body">
+          <p class="hotel-name">Zanzibar Serena Hotel</p>
+          <p class="hotel-price">～ USD 150–220 / 晚 ▸ 穩定品質</p>
+          <div class="hotel-tags">
+            <span class="hotel-tag">海景泳池</span>
+            <span class="hotel-tag">連鎖品質</span>
+            <span class="hotel-tag">位置絕佳</span>
+          </div>
+          <p class="hotel-desc">Stone Town 最老牌的高端選項，服務穩定，泳池面海，設施齊全。適合想要品質保證不踩雷的人。</p>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-rank">3</div>
+        <div class="hotel-body">
+          <p class="hotel-name">Mtoni Marine Centre</p>
+          <p class="hotel-price">～ USD 70–110 / 晚 ▸ 高CP值</p>
+          <div class="hotel-tags">
+            <span class="hotel-tag">CP值最高</span>
+            <span class="hotel-tag">海邊小屋</span>
+            <span class="hotel-tag">安靜</span>
+          </div>
+          <p class="hotel-desc">不在石頭城核心但有自己的海灘，設施簡單舒適，適合預算有限但想要獨立空間的旅人。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hotel-divider"></div>
+
+  <!-- North -->
+  <div class="hotel-zone">
+    <h3 class="hotel-zone-title">📍 Nungwi / Kendwa · Night 3–4（8/5–8/6）</h3>
+    <p class="hotel-zone-sub">直接住北部，連續兩天完整海灘體驗</p>
+    <div class="hotel-cards">
+
+      <div class="hotel-card">
+        <div class="hotel-rank">1</div>
+        <div class="hotel-body">
+          <p class="hotel-name">Essque Zalu Zanzibar</p>
+          <p class="hotel-price">～ USD 350–500 / 晚 ▸ 頂級</p>
+          <div class="hotel-tags">
+            <span class="hotel-tag">無邊際泳池</span>
+            <span class="hotel-tag">海景villa</span>
+            <span class="hotel-tag">最上鏡</span>
+            <span class="hotel-tag">Nungwi</span>
+          </div>
+          <p class="hotel-desc">無邊際泳池俯瞰印度洋，villa 獨立庭院，拍照完全不需要加工。是桑給巴爾最值得升級一晚的選項。</p>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-rank">2</div>
+        <div class="hotel-body">
+          <p class="hotel-name">Kendwa Rocks</p>
+          <p class="hotel-price">～ USD 120–180 / 晚 ▸ 氛圍最好</p>
+          <div class="hotel-tags">
+            <span class="hotel-tag">沙灘派對</span>
+            <span class="hotel-tag">滿月派對</span>
+            <span class="hotel-tag">Kendwa</span>
+            <span class="hotel-tag">活躍氣氛</span>
+          </div>
+          <p class="hotel-desc">Kendwa 最知名的海灘酒店，每個月滿月有派對，氣氛活躍，酒吧直接在沙灘上。適合社交型旅人。</p>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-rank">3</div>
+        <div class="hotel-body">
+          <p class="hotel-name">Z Hotel Zanzibar</p>
+          <p class="hotel-price">～ USD 180–260 / 晚 ▸ 設計感</p>
+          <div class="hotel-tags">
+            <span class="hotel-tag">現代設計</span>
+            <span class="hotel-tag">無邊際泳池</span>
+            <span class="hotel-tag">Nungwi</span>
+          </div>
+          <p class="hotel-desc">北部設計感最強的精品酒店，全白建築配藍海，Instagram 爆款。服務品質與 Essque 相近但價格更親民。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</section>
+
+
+<!-- ══ REELS ══ -->
+<section class="section">
+<div class="inner">
+  <p class="sec-label">🎬 拍攝節奏</p>
+  <h2 class="sec-title">Reels <em>計畫</em></h2>
+  <p class="sec-sub">三支不同氛圍，各有完整主題</p>
+  <div class="reel-cards">
+    <div class="reel-card">
+      <div class="reel-n">1</div>
+      <div>
+        <p class="reel-vibe">DAY 1 · CULTURE VIBE</p>
+        <p class="reel-q">"history, stories, slow life"</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-n">2</div>
+      <div>
+        <p class="reel-vibe">DAY 2 · EXPLORE</p>
+        <p class="reel-q">"this island is unreal"</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-n">3</div>
+      <div>
+        <p class="reel-vibe">DAY 3 · FREEDOM</p>
+        <p class="reel-q">"you only live once"</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-ico">🌊</div>
+  <h3 class="footer-title">Zanzibar · 8 / 2 – 8 / 6</h3>
+  <p class="footer-body">
+    TC105 · TC124 · Precision Air<br>
+    訂位代號
+  </p>
+  <div class="footer-code">1AM47L</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.08});
+  document.querySelectorAll('.day').forEach(d=>io.observe(d));
+</script>
+</body>
+</html>
